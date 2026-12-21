@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0a14">
+<title>MANGA VOICE AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>MANGA <span>VOICE</span> AI</h1><small id="statut">Chargement…</small></header>
+<div id="alerte" role="alert" hidden></div>
+<main>
+<p class="aide">Premier usage : la voix se télécharge (Wi-Fi conseillé). Voix : siwis (CC BY 4.0) et upmc (CC BY-SA 4.0), moteur Piper.</p>
+<section id="accueil">
+  <div class="stats">
+    <div class="carte"><b id="nbPerso">–</b>personnages</div>
+    <div class="carte"><b id="nbEmo">–</b>émotions</div>
+    <div class="carte"><b>Piper</b>moteur vocal</div>
+  </div>
+  <div class="carte action" data-aller="studio"><h2>🎙️ Générer une voix</h2><p>Texte, personnage, émotion, export WAV.</p></div>
+  <div class="carte action" data-aller="dialogue"><h2>🎭 Doublage multipersonnage</h2><p>Script, timeline et mixage.</p></div>
+  <div class="carte off"><h2>🎬 Doublage vidéo</h2><p>Non disponible dans cette version.</p></div>
+  <div class="carte off"><h2>🧬 Clonage vocal</h2><p>Non disponible dans cette version.</p></div>
+  <div class="carte off"><h2>📝 Transcription automatique</h2><p>Non disponible dans cette version.</p></div>
+</section>
+
+<section id="studio" hidden>
+  <div class="carte">
+    <label for="texte">Texte</label>
+    <textarea id="texte" rows="4" maxlength="600" placeholder="Je ne reculerai jamais !"></textarea>
+    <label for="perso">Personnage</label><select id="perso"></select>
+    <label for="emotion">Émotion</label><select id="emotion"></select>
+    <label for="vitesse">Vitesse <output id="vVitesse">1.00</output></label>
+    <input type="range" id="vitesse" min="0.6" max="1.6" step="0.05" value="1">
+    <label for="ton">Ton <output id="vTon">1.00</output></label>
+    <input type="range" id="ton" min="0.8" max="1.25" step="0.01" value="1">
+    <button id="btnGenerer" class="principal">Générer la voix</button>
+    <div id="resultat"></div>
+  </div>
+</section>
+
+<section id="voix" hidden><div id="bibliotheque"></div></section>
+
+<section id="dialogue" hidden>
+  <div class="carte">
+    <label for="script">Script : <code>NOM [émotion]: réplique</code></label>
+    <textarea id="script" rows="5">Raïto [détermination]: Je protégerai ce village !
+Zorvan [colère]: Tu es bien trop faible.</textarea>
+    <label for="fichierScript">ou importer un fichier .txt</label>
+    <input type="file" id="fichierScript" accept=".txt,text/plain">
+    <button id="btnImporter">Créer la timeline</button>
+  </div>
+  <div id="distribution"></div>
+  <ol id="timeline"></ol>
+  <div id="actions" hidden>
+    <button id="btnTout">1. Générer toutes les répliques</button>
+    <button id="btnMixer" class="principal">2. Assembler l'épisode</button>
+    <div id="mixage"></div>
+  </div>
+</section>
+
+</main>
+<nav>
+  <button data-aller="accueil" class="actif">🏠<span>Accueil</span></button>
+  <button data-aller="studio">🎙️<span>Studio</span></button>
+  <button data-aller="voix">👥<span>Voix</span></button>
+  <button data-aller="dialogue">🎭<span>Dialogues</span></button>
+</nav>
+<script src="dsp.js"></script>
+<script src="tts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
